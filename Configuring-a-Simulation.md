@@ -6,10 +6,10 @@ The gatling-dse-stress uses fallback hierachy for loading config files from Syst
 
 
 # Configuration Sections
-There are three mains sections used during the running of simulations.  
+There are three mains sections used during the running of simulations: _general_, _cassandra_ and _simulations_.  
 
 ### General
-This section is used for any general or global config.  Currently that is only `dataDir` which is used to determine where baseData csv's should be saved.  The default for this is `./data` which corresponds to a subdirectory `data` at the same location of the built jar file.
+This section is used for any general or global config.  Currently that is only `dataDir` which is used to determine where baseData csv's should be saved.  The default for this is _./data_ which corresponds to a subdirectory _data_ at the same location of the built jar file.
 
 ### Cassandra
 This section is used for the DSE/Cassandra cluster configurations when creating a new DSE Cluster session. The following are the parameters and their usage:
@@ -24,7 +24,66 @@ This section is used for the DSE/Cassandra cluster configurations when creating 
 | password | "" | Password to be used with auth | Leaving username or password blank will connect w/o a login |
 
 ### Simulations
-...
+The simulations section includes the setting parameters for used by the load generator, query builder and the fetching of base data.  The organization is:
+```
+simulations {
+    simGroup {
+        default {}
+        simName {}
+    }
+}
+```
+
+#### Fallback
+When using the _SimConfig_ class throughout your project you pass the _simGroup_ and the _simName_ to use to find the setting parameters.  If a parameter does not exist under the _simGroup.simName_ path the parameter will be loaded from the _simGroup.default_ path as a fallback.  This fallback method can be used to set the same _keyspace_ or other global value across multiple simulations or scenarios.
+
+For example:
+```
+simulations {
+    orderdata {
+        default {
+            usersRampTime = 5s
+            usersConstantTime = 30s
+            usersConstantCnt = 1
+        }
+        orderRead {
+            usersConstantTime = 5m
+            usersConstantCnt = 1000
+        }
+    }
+}
+```
+With the above config is used the with the loadGenerator class the _orderRead_ load will have:
+- rampTime: 5 seconds
+- usersConstantTime: 5 minutes
+- usersConstantCnt: 1000
+
+
+#### Load Generator Settings
+
+| Name | Type | Example | Description | Notes |
+|------|------|---------|----|-------|
+| usersRampTime | time | 10s | Ramp up time to gradually reach number of users in usersConstantCnt | Time aliases are accepted: 10s, 15m, 1h |
+| usersConstantTime | time | 10m | Once ramp is complete how long to run load | Time aliases are accepted: 10s, 15m, 1h
+| usersConstantCnt | int | 1500  |Number of constant count of users after rampUp | Must be used with rampUpToConstant
+| usersPercentage | int | 60 |Percentage of constant count to use for scenario | Must be used with rampUpToPercentage |
+
+#### Query Settings
+Name | Type | Description | Notes |
+|----|------|-------|-------|
+| keyspace | string | Keyspace to use for QueryBuilder and more | |
+| table |  string | Table to use for QueryBuilder | Can be manually set in Actions classes if using more than one table |
+
+#### Fetching Base Data for Read Simulations
+Name | Type | Example | Description | Notes |
+|----|------|---------|-------------|-------|
+| tokenRangesPerHost | int | 10 | Number of token ranges to fetch data from each host | If 3 nodes are in cluster and 10 is value expected number of unique ranges for the cluster = 30 |
+| paginationSize | int | 100 |Pagination size for querying for partition keys in ranges | Used to limit the load on the cluster during simulation prep |
+| maxPartitionKeys | int | 500 |Max number of partition keys to fetch for each token range | Setting to 500 for 3 nodes with 10 token ranges = 15,000 partition keys |
+| dataFile | string| orderRead.csv | File to write partition keys to | Will be saved in the `dataDir` location found in general section |
+| appendToFile | boolean |false | Should the data file be rewritten on each simulation run or replaced with new keys each time | |
+| partitionKeyColumns | list | [key, cKey] |  Partition Key columns for the table being read from | Must include all partition keys for the table, if a composite key is used list all columns |
+| columnsToFetch | list | [key, cKey, name] |  Columns to fetch from table | Can include columns that are not part of the partition key |
 
 
 # Overriding a Config setting Manually
