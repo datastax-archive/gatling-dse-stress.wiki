@@ -15,7 +15,7 @@ ff57cca8-6ca0-4b67-bd44-34b09e2b9088,2016-09-16 12:03:32,50
 ```
 and the CQL/C* Schema is:
 ```
-CREATE TABLE IF NOT EXISTS data_types (key_col uuid, date_col timestamp, int_col int, PRIMARY KEY (key));
+CREATE TABLE IF NOT EXISTS data_types (key_col uuid, date_col timestamp, int_col int, PRIMARY KEY (key_col));
 ```
 the values must be converted from a String to the format expected by CQL.
 
