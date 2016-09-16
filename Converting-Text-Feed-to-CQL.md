@@ -20,9 +20,9 @@ CREATE TABLE IF NOT EXISTS data_types (key uuid, date_col timestamp, int_col int
 the values must be converted from a String to the format expected by CQL.
 
 ## How to Convert
-Gatling provides a "session" for each simulation's load user.  The Gatling session like SSTables is immutable, but you can read values from the created session and create a new Session with values that have been converted to the native format that CQL accepts.
+Gatling provides a _session_ for each simulation's load user.  The Gatling session, like SSTables is immutable, but you can read values from the created session and create a new Gatling Session with values that have been converted to the native format that CQL accepts.
 
-In the following code example each value is being read as a String using `session.get({key}).as[String]` this is required due to Gatling reading csv file values always as a string.  Once read the value can be converted to the correct format (UUID, Date, Int) and saved to the _newSession_.  Scala will auto-return the last variable listed making _newSession_ the session and variables being read for all the Actions and execs from this code on.
+In the following code example each value is being read as a String using `session.get({key}).as[String]` this is required due to Gatling reading csv file values always as a string.  Once read the value can be converted to the correct format (UUID, Date, Int) and saved to the _newSession_.  Scala will auto-return the last variable listed making _newSession_ the session and variables being read for all the Actions and execs from this code example on.
 
 ```scala
 .feed(csv("feeddata/test_type.csv"))
