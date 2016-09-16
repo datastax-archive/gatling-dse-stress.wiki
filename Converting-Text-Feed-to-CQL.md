@@ -15,7 +15,7 @@ ff57cca8-6ca0-4b67-bd44-34b09e2b9088,2016-09-16 12:03:32,50
 ```
 and the CQL/C* Schema is:
 ```
-CREATE TABLE IF NOT EXISTS data_types (key uuid, date_col timestamp, int_col int, PRIMARY KEY (key));
+CREATE TABLE IF NOT EXISTS data_types (key_col uuid, date_col timestamp, int_col int, PRIMARY KEY (key));
 ```
 the values must be converted from a String to the format expected by CQL.
 
@@ -31,9 +31,9 @@ In the following code example each value is being read as a String using `sessio
     val format = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss")
 
     val newSessionVars = Map(
-       "key" -> UUID.fromString(session.get("key").as[String]),
-       "date" -> format.parse(session.get("date").as[String]),
-       "int" -> session.get("int").as[String].toInt
+       "key_col" -> UUID.fromString(session.get("key_col").as[String]),
+       "date_col" -> format.parse(session.get("date_col").as[String]),
+       "int_col" -> session.get("int_col").as[String].toInt
     )
 
     val newSession: Session = session.setAll(newSessionVars)
