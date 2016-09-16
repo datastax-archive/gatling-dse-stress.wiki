@@ -1,0 +1,36 @@
+When using a CSV or other  feeder Gatling will read the value as a string regardless of the wanted type to be sent to CQL.  If a string is pulled from the csv and the CQL expects a type such as int and error like the following will be evident along with a KO or bad query.
+
+```
+Error setting up prepared statement: Codec not found for reque      1 (100.0%)
+sted operation: [int <-> java.lang.String]
+```
+
+If you have a csv file that looks like the following and in the table schema key_col is a UUID, date_col is timestamp and int_col is Int you will need to convert the values to match
+```
+key_col,date_col,int_col
+95cbd070-44e8-4d5b-8ba3-ee89d5ddf8a5,2016-09-15 14:03:32,25
+ff57cca8-6ca0-4b67-bd44-34b09e2b9088,2016-09-16 12:03:32,50
+```
+
+Gatling provides a "session" for each simulation's load user.  The Gatling session like SSTables is immutable, but you can read values from the created session and create a new Session with values that have been converted to the native format that CQL accepts.
+
+In the following code example each value is being read as a String using `session.get({key}).as[String]` this is required due to Gatling reading csv file values always as a string.  Once read the value can be converted to the correct format (UUID, Date, Int) and saved to the _newSession_.  Scala will auto-return the last variable listed making _newSession_ the session and variables being read for all the Actions and execs from this code on.
+
+```scala
+.feed(csv("feeddata/test_type.csv"))
+.exec { session =>
+
+    val format = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss")
+
+    val newSessionVars = Map(
+       "key" -> UUID.fromString(session.get("key").as[String]),
+       "date" -> format.parse(session.get("date").as[String]),
+       "int" -> session.get("int").as[String].toInt
+    )
+
+    val newSession: Session = session.setAll(newSessionVars)
+    //        println(newSession)
+    newSession
+}
+.exec(.....Action....)
+```
