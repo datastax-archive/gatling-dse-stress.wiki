@@ -1,3 +1,3 @@
-- [Writing Simulations](https://github.com/riptano/gatling-dse-stress/wiki/Writing-Simulations)
- - [Feeds](https://github.com/riptano/gatling-dse-stress/wiki/Feeds)
-   - [Converting Text Feed to CQL](https://github.com/riptano/gatling-dse-stress/wiki/Converting-Text-Feed-to-CQL)
+- [Writing Simulations](Writing-Simulations)
+ - [Feeds](Feeds)
+   - [Converting Text Feed to CQL](Converting-Text-Feed-to-CQL)
