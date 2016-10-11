@@ -6,25 +6,26 @@ The gatling-dse-stress uses fallback hierachy for loading config files from Syst
 
 
 # Configuration Sections
-There are three mains sections used during the running of simulations: _general_, _cassandra_ and _simulations_.  
+There are three mains sections used during the running of simulations: *general*, *cassandra* and *simulations*.  
 
 ### General
-This section is used for any general or global config.  Currently that is only `dataDir` which is used to determine where baseData csv's should be saved.  The default for this is _./data_ which corresponds to a subdirectory _data_ at the same location of the built jar file.
+This section is used for any general or global config.  Currently that is only `dataDir` which is used to determine where baseData csv's should be saved.  The default for this is *./data* which corresponds to a subdirectory *data* at the same location of the built jar file.
 
 ### Cassandra
 This section is used for the DSE/Cassandra cluster configurations when creating a new DSE Cluster session. The following are the parameters and their usage:
 
 | Name | Default | Description | Notes |
-|------|---------|-------------|-------|
-| hosts | "127.0.0.1"        |  List of hosts to connect to by the DSE driver. | Must be quoted multiple hosts comma separated
+| ---- | ------- | ----------- | ----- |
+| hosts | "127.0.0.1"   |  List of hosts to connect to by the DSE driver. | Must be quoted multiple hosts comma separated
 | dcName | datacenter1 | Datacenter to bind to as the local DC | If blank the first host found will determine the local DC |
 | clusterName | Test Cluster | Cluster name | |
 | defaultConsistency | LOCAL_QUORUM | Default Consistency Level for all queries | Can be overridden manually in each simulation at the query level |
-| username | "" | Username to be used with auth | Leaving username or password blank will connect w/o a login |
-| password | "" | Password to be used with auth | Leaving username or password blank will connect w/o a login |
+| username | None   | Username to be used with auth | Leaving username or password blank will connect w/o a login |
+| password | None   | Password to be used with auth | Leaving username or password blank will connect w/o a login |
 
 ### Simulations
 The simulations section includes the setting parameters for used by the load generator, query builder and the fetching of base data.  The organization is:
+
 ```
 simulations {
     simGroup {
@@ -35,9 +36,10 @@ simulations {
 ```
 
 #### Fallback
-When using the _SimConfig_ class throughout your project you pass the _simGroup_ and the _simName_ to use to find the setting parameters.  If a parameter does not exist under the _simGroup.simName_ path the parameter will be loaded from the _simGroup.default_ path as a fallback.  This fallback method can be used to set the same _keyspace_ or other global value across multiple simulations or scenarios.
+When using the *SimConfig* class throughout your project you pass the *simGroup* and the *simName* to use to find the setting parameters.  If a parameter does not exist under the *simGroup.simName* path the parameter will be loaded from the *simGroup.default* path as a fallback.  This fallback method can be used to set the same *keyspace* or other global value across multiple simulations or scenarios.
 
 For example:
+
 ```
 simulations {
     orderdata {
@@ -53,7 +55,7 @@ simulations {
     }
 }
 ```
-With the above config is used the with the loadGenerator class the _orderRead_ load will have:
+With the above config is used the with the loadGenerator class the *orderRead* load will have:
 - rampTime: 5 seconds
 - usersConstantTime: 5 minutes
 - usersConstantCnt: 1000
@@ -61,9 +63,9 @@ With the above config is used the with the loadGenerator class the _orderRead_ l
 
 #### Load Generator Settings
 
-| Name | Type | Example | Description | Notes |
-|------|------|---------|----|-------|
-| usersRampTime | time | 10s | Ramp up time to gradually reach number of users in usersConstantCnt | Time aliases are accepted: 10s, 15m, 1h |
+| Name          | Type | Example | Description                              | Notes                                   |
+| ------------- | ---- | ------- | ---------------------------------------- | --------------------------------------- |
+| usersRampTime | time | 10s     | Ramp up time to gradually reach number of users in usersConstantCnt | Time aliases are accepted: 10s, 15m, 1h |
 | usersConstantTime | time | 10m | Once ramp is complete how long to run load | Time aliases are accepted: 10s, 15m, 1h
 | usersConstantCnt | int | 1500  |Number of constant count of users after rampUp | Must be used with rampUpToConstant
 | usersPercentage | int | 60 |Percentage of constant count to use for scenario | Must be used with rampUpToPercentage |
@@ -95,11 +97,13 @@ cassandra {
 }
 ```
 Would be edited by passing `-Dcassandra.hosts=10.0.0.1` when calling the jar as such:
+
 ```
 java -Dcassandra.hosts=10.0.0.1 -jar gatling-dse-example.jar ...
 ```
 
 For params that use a list notation like `partitionKeyColumns` appending a number to the dot notation should be used. For example:
+
 ```
 java -Dsimulations.example.read.partitionKeyColumns.0=test \
 -Dsimulations.example.read.partitionKeyColumns.1=me -jar ...
