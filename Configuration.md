@@ -6,44 +6,62 @@ The gatling-dse-stress uses fallback hierachy for loading config files from Syst
 
 
 # Configuration Sections
+
+**Note: If using v1.0.x please see [[Configuration-Legacy]]**
+
 There are three mains sections used during the running of simulations: *general*, *cassandra* and *simulations*.  
 
 ### General
 This section is used for any general or global config.  Currently that is only `dataDir` which is used to determine where baseData csv's should be saved.  The default for this is *./data* which corresponds to a subdirectory *data* at the same location of the built jar file.
 
-### Cassandra
+### cassandra
 This section is used for the DSE/Cassandra cluster configurations when creating a new DSE Cluster session. The following are the parameters and their usage:
 
 | Name | Default | Description | Notes |
-| ---- | ------- | ----------- | ----- |
-| hosts | "127.0.0.1"   |  List of hosts to connect to by the DSE driver. | Must be quoted multiple hosts comma separated
+| ---- | ------- | ----------- | ----- | 
+| hosts | "127.0.0.1" or "127.0.0.1,127.0.0.2" or ["127.0.0.1"]  |  List of hosts to connect to by the DSE driver. Can be single host, comma separated hosts or array of hosts.<br/> (Multiple hosts since  v1.1)
 | dcName | datacenter1 | Datacenter to bind to as the local DC | If blank the first host found will determine the local DC |
 | clusterName | Test Cluster | Cluster name | |
 | defaultConsistency | LOCAL_QUORUM | Default Consistency Level for all queries | Can be overridden manually in each simulation at the query level |
-| username | None   | Username to be used with auth | Leaving username or password blank will connect w/o a login |
-| password | None   | Password to be used with auth | Leaving username or password blank will connect w/o a login |
+| **auth** | None | Leaving username or password blank will connect w/o a login | Only works with PlainText user/password <br/> (Since  v1.1)
+| &nbsp;&nbsp;&nbsp;&nbsp;username |  | Username to be used with auth |  |
+| &nbsp;&nbsp;&nbsp;&nbsp;password |  | Password to be used with auth |  |
+| **poolingOptions** | None | Subsection of Cassandra | Since  v1.1
+| &nbsp;&nbsp;&nbsp;&nbsp;local |  |  |  |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;coreConnections | 2   | Min connections to nodes in local DC | |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;maxConnections | 8   | Max connections to nodes in local DC | |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;maxRequestsPerConnection |  10000  |  Max concurrent queries allowed per connection | |
+| &nbsp;&nbsp;&nbsp;&nbsp;remote |  |  |  |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;coreConnections | 1   |  Min connections to nodes in remote DCs | |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;maxConnections | 1   | Max connections to nodes in remote DCs | |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;maxRequestsPerConnection |  512 | Max concurrent queries allowed per connection | |
+| &nbsp;&nbsp;&nbsp;&nbsp;maxQueueSize | 512 | Max number of requests to queue locally for each connection above |  |
+ 
+
 
 ### Simulations
 The simulations section includes the setting parameters for used by the load generator, query builder and the fetching of base data.  The organization is:
 
-```
+```ini
 simulations {
-    simGroup {
-        default {}
-        simName {}
+    simName {
+        createKeyspace {}
+        defaults {}
+        scenarioName {}
     }
 }
 ```
 
 #### Fallback
-When using the *SimConfig* class throughout your project you pass the *simGroup* and the *simName* to use to find the setting parameters.  If a parameter does not exist under the *simGroup.simName* path the parameter will be loaded from the *simGroup.default* path as a fallback.  This fallback method can be used to set the same *keyspace* or other global value across multiple simulations or scenarios.
+When using the *SimConfig* class throughout your project you pass the *simName* and the *scenarioName* to use to find the setting parameters.  If a parameter does not exist under the *simName.scenatioName* path the parameter will be loaded from the *simName.defaults* path as a fallback.  This fallback method can be used to set the same *keyspace* or other global value across multiple scenarios.
 
 For example:
 
-```
+```ini
 simulations {
     orderdata {
-        default {
+        createKeyspace {...}       
+        defaults {
             usersRampTime = 5s
             usersConstantTime = 30s
             usersConstantCnt = 1
@@ -62,6 +80,7 @@ With the above config is used the with the loadGenerator class the *orderRead* l
 
 
 #### Load Generator Settings
+See [[Load-Generators]] for more info on Load Generation types.
 
 | Name          | Type | Example | Description                              | Notes                                   |
 | ------------- | ---- | ------- | ---------------------------------------- | --------------------------------------- |
@@ -77,7 +96,7 @@ Name | Type | Description | Notes |
 | table |  string | Table to use for QueryBuilder | Can be manually set in Actions classes if using more than one table |
 
 #### Fetching Base Data for Read Simulations
-Name | Type | Example | Description | Notes |
+| Name | Type | Example | Description | Notes |
 |----|------|---------|-------------|-------|
 | tokenRangesPerHost | int | 10 | Number of token ranges to fetch data from each host | If 3 nodes are in cluster and 10 is value expected number of unique ranges for the cluster = 30 |
 | paginationSize | int | 100 |Pagination size for querying for partition keys in ranges | Used to limit the load on the cluster during simulation prep |
@@ -87,26 +106,69 @@ Name | Type | Example | Description | Notes |
 | partitionKeyColumns | list | [key, cKey] |  Partition Key columns for the table being read from | Must include all partition keys for the table, if a composite key is used list all columns |
 | columnsToFetch | list | [key, cKey, name] |  Columns to fetch from table | Can include columns that are not part of the partition key |
 
+### Creating Keyspace
+Classes extending `BaseActions` class can use `createKeyspace()` function to create keyspace based on config parameters
+
+```ini
+simulations {
+    orderdata {
+        createKeyspace {
+            topology = NetworkTopologyStrategy
+            replication {
+                dc1: 3
+                dc2: 3
+            }
+        }       
+        defaults {...}
+     }
+}
+```
+<br/>
+
+#### \{simulationName}.createKeyspace
+
+| Name | Type | Example | Description |
+|--------|--------|-------------|-----------------|
+| topology | String | NetworkTopologyStrategy |  NetworkTopologyStrategy or SimpleStrategy |
+
+**NetworkTopologyStrategy Replication:**
+
+| Name | Type | Example | Description |
+|--------|--------|-------------|-----------------|
+| replication | \<section> |  |  | 
+| &nbsp;&nbsp;&nbsp;&nbsp;{dcName} | String: Int | dc1: 3 <br/> dc2: 3 | Key / Value pairs of <br/> &nbsp;&nbsp;&nbsp;&nbsp;{dcName}: {repFactor} |
+
+**SimpleStrategy Replication:**
+
+| Name | Type | Example | Description |
+|--------|--------|-------------|-----------------|
+| replication | Int | 3 |  Replication count  |
+
 
 # Overriding a Config setting Manually
 You can override a configuration setting using a System Property when launching the jar that is built.  HOCON format converts a sub-section  to a dot notation.  For example the following:
 
-```
+```ini
 cassandra {
-  hosts = "127.0.0.1"
+  hosts = ["127.0.0.1"]
 }
 ```
 Would be edited by passing `-Dcassandra.hosts=10.0.0.1` when calling the jar as such:
 
-```
+```bash
 java -Dcassandra.hosts=10.0.0.1 -jar gatling-dse-example.jar ...
 ```
+or
+```bash
+java -Dcassandra.hosts.0=10.0.0.1 -Dcassandra.hosts.1=10.0.0.2 -jar gatling-dse-example.jar ...
+```
+
 
 For params that use a list notation like `partitionKeyColumns` appending a number to the dot notation should be used. For example:
 
-```
+```bash
 java -Dsimulations.example.read.partitionKeyColumns.0=test \
--Dsimulations.example.read.partitionKeyColumns.1=me -jar ...
+-Dsimulations.example.read.partitionKeyColumns.1=me -jar  ...
 ```
 
 This feature also works for the gatling [default configuration params](https://github.com/gatling/gatling/blob/master/gatling-core/src/main/resources/gatling-defaults.conf)

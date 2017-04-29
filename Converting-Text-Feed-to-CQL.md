@@ -1,5 +1,5 @@
 ## Overview
-When using a CSV or other  feeder Gatling will read the value as a string regardless of the wanted type to be sent to CQL.  If a string is pulled from the csv and the CQL expects a type such as int and error like the following will be evident along with a KO or bad query.
+When using a CSV or other  feeder Gatling will read the value as a string regardless of the required CQL type.  If a string is pulled from the csv and the CQL expects a type such as an Int an error like the following will be evident along with a KO or bad query.
 
 ```
 Error setting up prepared statement: Codec not found for requested 
@@ -49,5 +49,3 @@ In the following code example each value is being read as a String using `sessio
 }
 .exec(.....Action....)
 ```
-
-
