@@ -44,7 +44,7 @@
 -->
 
 **Advanced Topics**
-
+- [[Dependent-Queries]]
 <!---
 - [[Using Graphite and Grafana]]
 -->
