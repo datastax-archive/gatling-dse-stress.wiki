@@ -44,7 +44,8 @@
 -->
 
 **Advanced Topics**
-- [[Dependent-Queries]]
+- [[Dependent Queries]]
+- [[Stepping into Gatling Code]]
 <!---
 - [[Using Graphite and Grafana]]
 -->
