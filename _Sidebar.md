@@ -46,6 +46,7 @@
 **Advanced Topics**
 - [[Dependent Queries]]
 - [[Stepping into Gatling Code]]
+- [[Adjusting input from Feed Before Executing a Query]]
 <!---
 - [[Using Graphite and Grafana]]
 -->
