@@ -1,28 +1,28 @@
 I had a situation where I wanted to take a single input value from my feeder and play with the values before using it to execute a query.  Here's an example:
 
 
-  def readSingleToMany : ChainBuilder  = {
+    def readSingleToMany : ChainBuilder  = {
 
-    group(Groups.SELECT) {
-      exec(
-        exec(session => {
-          val singleValue = session("SingleValue").as[String]
-          val multipleValues = someMethodThatConvertsSingleValuesToMultiple(singleValue)
-          val query =
-            "SELECT idx_col1, idx_col2, idx_col3, xml_doc_id_nbr " +
-              s"FROM " + keyspace + "." + table + " " +
-              "WHERE idx_col1 = ? " +
-              "AND idx_col2 IN ( " + multipleValues + ") " +
-              "LIMIT 1;"
-
-          logger.debug(query)
-          session.set("query", query)
-        }),
+      group(Groups.SELECT) {
         exec(
-          cql(table)
-            .executeCql("${query}")
-            .check(rowCount greaterThanOrEqual 1) // should return 1 row
+          exec(session => {
+            val singleValue = session("SingleValue").as[String]
+            val multipleValues = someMethodThatConvertsSingleValuesToMultiple(singleValue)
+            val query =
+              "SELECT idx_col1, idx_col2, idx_col3, xml_doc_id_nbr " +
+                s"FROM " + keyspace + "." + table + " " +
+                "WHERE idx_col1 = ? " +
+                "AND idx_col2 IN ( " + multipleValues + ") " +
+                "LIMIT 1;"
+
+            logger.debug(query)
+            session.set("query", query)
+          }),
+          exec(
+            cql(table)
+              .executeCql("${query}")
+              .check(rowCount greaterThanOrEqual 1) // should return 1 row
+          )
         )
-      )
-    }
+      }
   }
