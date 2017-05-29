@@ -1,6 +1,6 @@
 # Overview
 
-Included in 
+Included in Gatling DSE Plugin v1.0+ is the auto-conversion of Scala values that can be converted to either the CQL type or the needed Java type.  Below are the conversions for each type supported.
 
 ### Auto Scala to CQL Type Conversions
 | CQL Type | Scala Types Accepted | Examples | Notes |
@@ -31,6 +31,9 @@ Included in
 | varchar | String | `"test"`
 | varint | &#9642; Int <br/>&#9642;  Long <br/>&#9642;  String <br/>&#9642;  BigInteger |  &#9642; `12` <br/>&#9642;  `15L`<br/>&#9642; `"12"`<br/>&#9642;  `BigInteger.valueOf(12L)` |
 
-Special Params
-| null | null | &#9642; `12` <br/>&#9642;  `15L`<br/>&#9642; `"12"`<br/>&#9642;  `BigInteger.valueOf(12L)` |
+**Special Params**
 
+| CQL Type | Scala Types Accepted | Notes |
+| ---- | ------- | ----------- |
+| null | null | When explicitly sending a `null` value through a feed a `null`/delete field will be sent to the cluster |
+| * | None | When setting a None in the feed or Gatling session the field will be unset before sending to the cluster |

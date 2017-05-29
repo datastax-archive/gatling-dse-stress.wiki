@@ -1,6 +1,6 @@
 ## Overview
 
-**Note: When using Gatling DSE Stress Framework v1.1+ the following steps are not required. See [[CQL-Auto-Type-Conversion]] for Scala to CQL types that are supported.**
+**Note: When using Gatling DSE Stress Framework v1.1+ the following steps are not required. See [[CQL Auto Type Conversion]] for Scala to CQL types that are supported.**
 
 <br/>
 When using a CSV or other  feeder Gatling will read the value as a string regardless of the required CQL type.  If a string is pulled from the csv and the CQL expects a type such as an Int an error like the following will be evident along with a KO or bad query.
