@@ -20,24 +20,29 @@
 - [[Chaining Feeds]]
 -->
 - [[Converting Text Feed to CQL]]
+- [[CQL Auto Type Conversion]]
 
 <!---
 - [[Generating Feed Data]]
 - [[Using with Base Data Fetcher]]
 -->
-
+<!---
 **Fetching Base Data**
+-->
 <!---
 - [[About Base Data]]
 - [[Using Base Data]]
 -->
-
+<!---
 **Load Generators**
+-->
 <!---
 - [[Load Types]]
 - [[Using Load Generators]]
 -->
+<!---
 **Simulations**
+-->
 <!---
 - [[Writing Simulations]]
 - [[Multiple Scenarios]]
@@ -45,9 +50,11 @@
 -->
 
 **Advanced Topics**
+
 - [[Dependent Queries]]
-- [[Stepping into Gatling Code]]
+- [[Debugging Simulations]]
 - [[Adjusting input from Feed Before Executing a Query]]
+
 <!---
 - [[Using Graphite and Grafana]]
 -->

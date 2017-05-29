@@ -5,6 +5,8 @@ To run a simulation use `run` command with the simulation name as the second opt
 {jar} run <simulationName> {options...}
 ```
 
+To add 
+
 Additional run options as well as commands are listed below.
 
 ## Commands
@@ -27,11 +29,13 @@ List available simulations
 #### showConf
 Show configurations loaded based on files and command line details
 
-#### examples
-List example simulations
+#### stressVersion
+Show version of Gatling DSE Stress framework
 
 #### help
 Show help *see below*
+
+
 
 ### Full Help Output
 
@@ -52,8 +56,10 @@ Run Simulation
 Command: listSims
 	List all simulations available.
 Command: showConf
-	Show included configuration.
-Command: examples
-	List all example simulations.
+	Command: showConf [<section>]
+        Show current configurations.
+  <section>                Show section of conf including: all, general, cassandra, simulations, gatling, <custom>
+Command: stressVersion
+	Get version of Gatling DSE Stress framework.
 ```
 

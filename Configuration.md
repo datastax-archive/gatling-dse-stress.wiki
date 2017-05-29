@@ -2,8 +2,7 @@
 Gatling DSE Stress utilizes the [TypeSafeHub Conf Library](https://github.com/typesafehub/config) which reads [HOCON](https://en.wikipedia.org/wiki/HOCON) formatted files.  HOCON is like JSON but more human readable and configurable limiting usage of quotes, comma's, etc...  The TypeSafeHub Conf lib also supports overriding values, merging of configurations and more making it a very flexible and simple library to use.
 
 # Configuration Files
-The gatling-dse-stress uses fallback hierachy for loading config files from System Property -> application.conf -> default.conf.  default.conf is bundled in the jar and in your simulation project it's best to have include the following at the top of your application.conf file: `include "default"` or you will need to define every setting
-
+The gatling-dse-stress uses fallback hierachy for loading config files from System Property -> application.conf -> default.conf. To view the currently used configuration values us the `showConf` command (See: [[Command-Line-Usage]])
 
 # Configuration Sections
 
@@ -12,14 +11,14 @@ The gatling-dse-stress uses fallback hierachy for loading config files from Syst
 There are three mains sections used during the running of simulations: *general*, *cassandra* and *simulations*.  
 
 ### General
-This section is used for any general or global config.  Currently that is only `dataDir` which is used to determine where baseData csv's should be saved.  The default for this is *./data* which corresponds to a subdirectory *data* at the same location of the built jar file.
+This section is used for any general or global config.  Currently that is only `dataDir` which is used to determine where FetchBaseData csv's should be saved.  The default for this is *./data* which corresponds to a subdirectory *data* at the same location of the built jar file.
 
 ### cassandra
 This section is used for the DSE/Cassandra cluster configurations when creating a new DSE Cluster session. The following are the parameters and their usage:
 
 | Name | Default | Description | Notes |
 | ---- | ------- | ----------- | ----- | 
-| hosts | "127.0.0.1" or "127.0.0.1,127.0.0.2" or ["127.0.0.1"]  |  List of hosts to connect to by the DSE driver. Can be single host, comma separated hosts or array of hosts.<br/> (Multiple hosts since  v1.1)
+| hosts | "127.0.0.1" <br/>or "127.0.0.1,127.0.0.2" <br/> or ["127.0.0.1"]  |  List of hosts to connect to by the DSE driver. Can be single host, comma separated hosts or array of hosts.<br/> (Multiple hosts since  v1.1)
 | dcName | datacenter1 | Datacenter to bind to as the local DC | If blank the first host found will determine the local DC |
 | clusterName | Test Cluster | Cluster name | |
 | defaultConsistency | LOCAL_QUORUM | Default Consistency Level for all queries | Can be overridden manually in each simulation at the query level |
