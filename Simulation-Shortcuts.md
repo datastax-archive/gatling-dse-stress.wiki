@@ -49,8 +49,6 @@ The `None` values will need to be changed to values wanted using Faker or other 
 
 Note: Make sure the Use Regex option `.*` is selected to the right of the search params.
 
-<br/>
-
 ### Creating QueryBuilder Values From CQL
 
 Using the same CQL schema example above and wanting the following output:
@@ -79,7 +77,6 @@ to
 .value("event_type", raw(":event_type")),
 .value("event_task", raw(":event_task")),
 ```
-<br/>
 
 ### Using the Right CQL Executor
 
