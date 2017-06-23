@@ -31,7 +31,7 @@ exec(
 ```
 Gatling DSE will auto match the query columns to the Gatling session variable.  For example the `spec_code` found in the query will be populated with the results of the Map key `spec_code` and have a value of `System.nanoTime().toString.takeRight(12)`.  
 
-In order to use this executor your feed parameter names from a map or a csv/json must match the column name found in the prepared query.  The query parameter names *must be be all lowercase in the Garling feed*  as the DataStax driver returns all column names in lowercase format.
+In order to use this executor your feed parameter names from a map or a csv/json must match the column name found in the prepared query and *must be be all lowercase in the Gatling feed*  as the DataStax driver returns all column names in lowercase format.
 
 Note: This execution will also work with prepared queries using `?` for the value, but named parameters are recommended for easier understanding if the query is logged or shown to a customer or developer.
 
