@@ -2,14 +2,23 @@
 To run a simulation use `run` command with the simulation name as the second option.
 
 ```
-{jar} run <simulationName> {options...}
+./gatling-dse-sims run <simulationName> {options...}
 ```
 
-To add 
+To set location of Java use `JAVA_HOME={path_to_java_parent_dir}`
 
-Additional run options as well as commands are listed below.
+To override config parameters found in the `application.conf` file use `JAVA_OPTS="-D.... -D...."`
+
+Full Example:
+
+```
+JAVA_HOME=/opt/jre_18/ JAVA_OPTS="-Dcassandra.hosts=127.0.0.1 \
+-Dcassandra.dcName=myDc" ./gatling-dse-sims run WriteLogSimulation
+```
 
 ## Commands
+
+Additional run options as well as commands are listed below.
 
 #### run \<simuluationName>
 Run simulation class.  Simulation class can be full path or just class name. 
@@ -18,10 +27,10 @@ Run simulation class.  Simulation class can be full path or just class name.
 
 | Short | Long | Value | Description | 
 | ---- | ------- | ------- | ----------- |  
-| -no | --no-reports   | |   Runs simulation but does not generate reports. |
-| -ro | --reports-only | \<folder> | Generates the reports for the simulation log file located in <folderName>. |
-| -rf | --results-folder |\<path> | Uses <path> as the folder where results are stored. |
-| -rd | --run-description | \<description> | A short <description> of the run to include in the report. |
+| -no | --no-reports   | |  Runs simulation but does not generate reports. |
+| -ro | --reports-only | \<folder> | Generates the reports for the simulation log file located in {resultsDir}\\\<folderName>. |
+| -rf | --results-folder |\<path> | Uses \<path> as the folder where results are stored. |
+| -rd | --run-description | \<description> | A short \<description> of the run to include in the report. |
 
 #### listSims
 List available simulations
