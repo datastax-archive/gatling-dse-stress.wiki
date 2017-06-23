@@ -40,9 +40,10 @@
 - [[Load Types]]
 - [[Using Load Generators]]
 -->
-<!---
+
 **Simulations**
--->
+- [[CQL Executors]]
+- [[Simulation Shortcuts]]
 <!---
 - [[Writing Simulations]]
 - [[Multiple Scenarios]]

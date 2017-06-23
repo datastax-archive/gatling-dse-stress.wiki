@@ -1,0 +1,42 @@
+# CQL Executors
+
+Gatling DSE provides multiple CQL Executors that provide different features needed for different query types.  Most of the
+
+### executeNamed
+`executeNamed()` is the executor that should be used by default as it auto-populates the prepared statement query values based on the named parameters present in the query and the Gatling User session populated by the Feeds used.  
+
+If the query builder being used in the Action is:
+
+```scala
+private def writeSpecBase = QueryBuilder.insertInto(keyspace, tables.specs)
+    .value("spec_code", raw(":spec_code")),
+    .value("timestamp", raw(":timestamp")),
+    .value("event_type", raw(":event_type")),
+    .value("event_task", raw(":event_task")),
+```
+with a feed of 
+
+```scala
+Map(
+    "spec_code" -> System.nanoTime().toString.takeRight(12),
+    "timestamp" -> UUIDs.timeBased(),
+    "event_type" -> "RUN",
+    "event_task" -> "THINGS"
+)
+```
+using the following CQL execution
+
+```
+exec(
+    cql("CreateSpec").executeNamed(queries.writeSpec)
+)
+```
+Gatling DSE will auto match the query columns to the Gatling session variable.  For example the `spec_code` found in the query will be populated with the results of the Map key `spec_code` and have a value of `System.nanoTime().toString.takeRight(12)`.  In order to use this 
+
+Note: This execution will also work with prepared queries using `?` for the value, but named parameters are recommended for easier understanding if the query is logged or shown to a customer or developer.
+
+### executePrepared
+`executePrepared()` is most valuable when you want to explicitly set the order of your parameters as it uses the `withParams(List(....))` function and the `List` passed to it to set the query param values by parameter order rather than by name.  This allows for using any Gatling session variable name to map to any query param/column wanted, but is rarely required.
+
+## executeCQL
+`executeCql()` should almost never be used in Gatling simulations unless there is a need to send non-prepared statements to emulate a customers queries or show difference of performance between a prepared or non-prepared statement.
