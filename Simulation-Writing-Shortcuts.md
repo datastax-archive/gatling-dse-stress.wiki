@@ -1,4 +1,4 @@
-## Simulation Shortcuts
+## Simulation Writing Shortcuts
 
 When creating simulations including feeds and actions/queries many times the parameters used in the query are repeated multiple times in different formats.  This can require copy/paste being used many times and increase the time in creating new simulations.  Below are several shortcuts to limit the amount of effort and duplication.
 

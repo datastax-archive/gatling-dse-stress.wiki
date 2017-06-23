@@ -43,7 +43,7 @@
 
 **Simulations**
 - [[CQL Executors]]
-- [[Simulation Shortcuts]]
+- [[Simulation Writing Shortcuts]]
 <!---
 - [[Writing Simulations]]
 - [[Multiple Scenarios]]
