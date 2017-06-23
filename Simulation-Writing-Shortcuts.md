@@ -43,7 +43,7 @@ to
 "event_task" -> None,   // text
 ```
 
-The `None` values will need to be changed to values wanted using Faker or other process. 
+The `None` values will need to be changed to values wanted using Faker or another function/process. 
 
 Note: Make sure the Use Regex option `.*` is selected to the right of the search params.
 
