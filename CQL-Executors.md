@@ -1,5 +1,3 @@
-# CQL Executors
-
 Gatling DSE provides multiple CQL Executors that provide different features needed for different query types.  Most of the
 
 ### executeNamed
