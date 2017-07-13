@@ -55,7 +55,7 @@
 - [[Dependent Queries]]
 - [[Debugging Simulations]]
 - [[Adjusting input from Feed Before Executing a Query]]
-- [[Adjusting input from Feed Before Executing a Query]]
+- [[Making Gatling talk to a cluster that has "not out of the box" SSL Options enabled]]
 
 <!---
 - [[Using Graphite and Grafana]]
