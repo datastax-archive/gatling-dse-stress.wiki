@@ -55,6 +55,7 @@
 - [[Dependent Queries]]
 - [[Debugging Simulations]]
 - [[Adjusting input from Feed Before Executing a Query]]
+- [[Adjusting input from Feed Before Executing a Query]]
 
 <!---
 - [[Using Graphite and Grafana]]
