@@ -1,3 +1,5 @@
+### Note: This is for projects using DSE Stress Framework v1.0. 
+
 This was a case where we needed to specify specific cipher suites values to be able to connect to a cluster that would only allow 256-bit SSL connections.
 
 I could see the getSSLContext code being helpful to folks.
