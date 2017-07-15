@@ -1,4 +1,5 @@
-### Note: This is for projects using DSE Stress Framework v1.0. 
+### Note: This is for projects using Gatling DSE Stress Framework v1.0. 
+Please see [[Using Custom ClusterBuilder Settings When Connecting to DSE]] for usage in Gatling DSE Stress Framework v1.1+
 
 This was a case where we needed to specify specific cipher suites values to be able to connect to a cluster that would only allow 256-bit SSL connections.
 
