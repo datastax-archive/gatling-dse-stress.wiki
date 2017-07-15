@@ -44,7 +44,7 @@
 **Simulations**
 - [[CQL Executors]]
 - [[Simulation Writing Shortcuts]]
-- [[Using Custom ClusterBuilder Settings When Connecting to DSE]]
+- [[Using Custom ClusterBuilder Settings]]
 <!---
 - [[Writing Simulations]]
 - [[Multiple Scenarios]]
