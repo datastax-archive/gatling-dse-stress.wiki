@@ -16,6 +16,7 @@ class ReadOrderSimulation extends BaseSimulation {
     2    // maximum number of executions
   ))
 ...
+
 ```
 
 ## Example of Adding Custom SSL Certificate Usage
@@ -64,6 +65,7 @@ class ReadOrderSimulation extends BaseSimulation {
       logger.debug("CipherSuites value found in config -- adding additional SSL options")
     }
   }
+
 ....
 ```
 
