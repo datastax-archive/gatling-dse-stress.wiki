@@ -17,7 +17,7 @@ By creating a unit test, you can run your gatling code from an IDE such as Intel
     }
 ```
 
-Add org.scalatest to the compile groups
+Add org.scalatest to the compile groups in build.gradle.
 
 ```
 
