@@ -17,4 +17,17 @@ By creating a unit test, you can run your gatling code from an IDE such as Intel
     }
 ```
 
+Add org.scalatest to the compile groups
+
+```
+
+dependencies {
+    compile group: 'org.scala-lang', name: 'scala-library', version: "${scalaVersion}.8"
+    compile group: 'com.mashape.unirest', name: 'unirest-java', version: '1.4.9'
+    compile group: 'org.json4s', name: "json4s-jackson_${scalaVersion}", version: '3.5.2'
+    compile group: 'org.scalatest', name: 'scalatest_2.11', version: '2.2.2'
+. . .
+}
+```
+
 Note: once you have some tests in your project, you may want to skip the test when you build (i.e., gradle build -x test)
