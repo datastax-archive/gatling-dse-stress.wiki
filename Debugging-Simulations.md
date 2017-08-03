@@ -17,15 +17,4 @@ By creating a unit test, you can run your gatling code from an IDE such as Intel
     }
 ```
 
-Add com.github.maiflai.scalatest" to build.gradle in the plugins section
-```
-plugins {
-    id 'scala'
-    id 'idea'
-    id 'eclipse'
-
-    id "com.github.maiflai.scalatest" version "0.14"
-}
-```
-
 Note: once you have some tests in your project, you may want to skip the test when you build (i.e., gradle build -x test)
