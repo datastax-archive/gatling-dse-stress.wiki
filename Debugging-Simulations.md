@@ -20,7 +20,6 @@ By creating a unit test, you can run your gatling code from an IDE such as Intel
 Add org.scalatest to the compile groups in build.gradle.
 
 ```
-
 dependencies {
     compile group: 'org.scala-lang', name: 'scala-library', version: "${scalaVersion}.8"
     compile group: 'com.mashape.unirest', name: 'unirest-java', version: '1.4.9'
