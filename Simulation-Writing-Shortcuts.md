@@ -26,7 +26,7 @@ Map(
 )
 ```
 
-Using Atom you can use the Find/Replace with RegEx pattern `(.*) (.*),` and replacing with `"$1" -> None,   // $2` to convert:
+Using Atom you can use the Find/Replace with RegEx pattern `(\w+) (.*),` and replacing with `"$1" -> None,   // $2` to convert:
 
 ```
 spec_code text,
@@ -59,7 +59,7 @@ private def writeSpecBase = QueryBuilder.insertInto(keyspace, tables.specs)
       .value("event_task", raw(":event_task"))
 ```
 
-Using Atom you can use the Find/Replace with RegEx pattern `(.*) (.*),` and replacing with `.value("$1", raw(":$1")),` to convert:
+Using Atom you can use the Find/Replace with RegEx pattern `(\w+) (.*),` and replacing with `.value("$1", raw(":$1")),` to convert:
 
 ```
 spec_code text,
