@@ -1,5 +1,5 @@
 **Note**: This is for projects using Gatling DSE Stress Framework v1.0. 
-Please see [[Using Custom ClusterBuilder Settings When Connecting to DSE]] for usage in Gatling DSE Stress Framework v1.1+
+Please see [[Using-Custom-ClusterBuilder-Settings]] for usage in Gatling DSE Stress Framework v1.1+
 
 ***
 
