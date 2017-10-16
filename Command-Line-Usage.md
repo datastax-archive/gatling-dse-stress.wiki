@@ -15,6 +15,21 @@ Full Example:
 JAVA_HOME=/opt/jre_18/ JAVA_OPTS="-Dcassandra.hosts=127.0.0.1 \
 -Dcassandra.dcName=myDc" ./gatling-dse-sims run WriteLogSimulation
 ```
+Alternatively in the current terminal session `export JAVA_HOME=...` and `export JAVA_OPTS...` can be run prior to `./gatling-dse-sims ...`
+
+
+**Replacing the Entire Config**
+
+To replace the entire configuration with a custom one first export the current configuration from the compiled jar/app
+
+```
+./gatling-dse-sims showConf > myconfig.conf
+```
+Edit the configuration as wanted, note it will be a JSON-like format, but not exactly JSON.
+
+Override the entire config by using `JAVA_OPTS="-Dconfig.file=myconfig.conf ./gatling-dse-sims ...`
+
+To verify the config is correct, it's recommended to use the `showConf` command in conjunction with on or more config changes and validate the parameters are showing as expected in the output.
 
 ## Commands
 

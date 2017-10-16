@@ -22,9 +22,9 @@ This section is used for the DSE/Cassandra cluster configurations when creating 
 | dcName | datacenter1 | Datacenter to bind to as the local DC | If blank the first host found will determine the local DC |
 | clusterName | Test Cluster | Cluster name | |
 | defaultConsistency | LOCAL_QUORUM | Default Consistency Level for all queries | Can be overridden manually in each simulation at the query level |
-| **auth** | None | Leaving username or password blank will connect w/o a login | Only works with PlainText user/password <br/> (Since  v1.1)
-| &nbsp;&nbsp;&nbsp;&nbsp;username |  | Username to be used with auth |  |
-| &nbsp;&nbsp;&nbsp;&nbsp;password |  | Password to be used with auth |  |
+| **auth** |  | Leaving username or password blank will connect w/o a login | Only works with PlainText user/password <br/> (Since  v1.1)
+| &nbsp;&nbsp;&nbsp;&nbsp;username | None | Username to be used with auth |  |
+| &nbsp;&nbsp;&nbsp;&nbsp;password | None | Password to be used with auth |  |
 | **poolingOptions** | None | Subsection of Cassandra | Since  v1.1
 | &nbsp;&nbsp;&nbsp;&nbsp;local |  |  |  |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;coreConnections | 2   | Min connections to nodes in local DC | |
@@ -35,7 +35,7 @@ This section is used for the DSE/Cassandra cluster configurations when creating 
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;maxConnections | 1   | Max connections to nodes in remote DCs | |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;maxRequestsPerConnection |  512 | Max concurrent queries allowed per connection | |
 | &nbsp;&nbsp;&nbsp;&nbsp;maxQueueSize | 512 | Max number of requests to queue locally for each connection above |  |
- 
+| graphName | None | Graph name | |
 
 
 ### Simulations
