@@ -44,6 +44,7 @@
 **Simulations**
 - [[CQL Executors]]
 - [[Simulation Writing Shortcuts]]
+- [[Using Custom ClusterBuilder Settings]]
 <!---
 - [[Writing Simulations]]
 - [[Multiple Scenarios]]
@@ -66,3 +67,6 @@
 - [[Scala Help]]
 - [[SSL Connections]]
 -->
+
+**Archived (v1.0) Topics**
+- [[Advanced SSL Usage with Gatling Stress v1.0]]
