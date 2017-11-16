@@ -1,24 +1,23 @@
-By creating a unit test, you can run your gatling code from an IDE such as IntelliJ and step into breakpoints. 
+By creating a unit test, you can run your gatling code from an IDE such as IntelliJ and step into breakpoints.
 
-```
- import io.gatling.app.Gatling
- import io.gatling.core.config.GatlingPropertiesBuilder
- import org.scalatest.FlatSpec
+```scala
+import io.gatling.app.Gatling
+import io.gatling.core.config.GatlingPropertiesBuilder
+import org.scalatest.FlatSpec
  
- class ReadSimulationSpec extends FlatSpec {
+class ReadSimulationSpec extends FlatSpec {
    val props = new GatlingPropertiesBuilder
 
    "ReadCurrencyExchange 1501 Q20 " should "succeed with 0 failures" in {
-     props.simulationClass("sims.mypackage.Simulation_ClassName") //put simulation full class path here
-     assert(Gatling.fromMap(props.build).equals(0))
-      }
+        props.simulationClass("sims.mypackage.Simulation_ClassName") //put simulation full class path here
+        assert(Gatling.fromMap(props.build).equals(0))
     }
 }
 ```
 
 Add org.scalatest to the compile groups in build.gradle.
 
-```
+```groovy
 dependencies {
     compile group: 'org.scala-lang', name: 'scala-library', version: "${scalaVersion}.8"
     compile group: 'com.mashape.unirest', name: 'unirest-java', version: '1.4.9'

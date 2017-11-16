@@ -27,7 +27,7 @@ To replace the entire configuration with a custom one first export the current c
 ```
 Edit the configuration as wanted, note it will be a JSON-like format, but not exactly JSON.
 
-Override the entire config by using `JAVA_OPTS="-Dconfig.file=myconfig.conf ./gatling-dse-sims ...`
+Override the entire config by using `JAVA_OPTS="-Dconfig.file=myconfig.conf" ./gatling-dse-sims ...`
 
 To verify the config is correct, it's recommended to use the `showConf` command in conjunction with on or more config changes and validate the parameters are showing as expected in the output.
 
@@ -35,28 +35,28 @@ To verify the config is correct, it's recommended to use the `showConf` command 
 
 Additional run options as well as commands are listed below.
 
-#### run \<simuluationName>
+#### **run \<simuluationName>**
 Run simulation class.  Simulation class can be full path or just class name. 
 
 ##### Additional options:
 
-| Short | Long | Value | Description | 
-| ---- | ------- | ------- | ----------- |  
-| -no | --no-reports   | |  Runs simulation but does not generate reports. |
-| -ro | --reports-only | \<folder> | Generates the reports for the simulation log file located in {resultsDir}\\\<folderName>. |
-| -rf | --results-folder |\<path> | Uses \<path> as the folder where results are stored. |
-| -rd | --run-description | \<description> | A short \<description> of the run to include in the report. |
+| Short | Long              | Value          | Description                              |
+| ----- | ----------------- | -------------- | ---------------------------------------- |
+| -no   | --no-reports      |                | Runs simulation but does not generate reports. |
+| -ro   | --reports-only    | \<folder>      | Generates the reports for the simulation log file located in {resultsDir}\\\<folderName>. |
+| -rf   | --results-folder  | \<path>        | Uses \<path> as the folder where results are stored. |
+| -rd   | --run-description | \<description> | A short \<description> of the run to include in the report. |
 
-#### listSims
+#### **listSims**
 List available simulations
 
-#### showConf
+#### **showConf**
 Show configurations loaded based on files and command line details
 
-#### stressVersion
+#### **stressVersion**
 Show version of Gatling DSE Stress framework
 
-#### help
+#### **help**
 Show help *see below*
 
 

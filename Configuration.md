@@ -16,26 +16,26 @@ This section is used for any general or global config.  Currently that is only `
 ### cassandra
 This section is used for the DSE/Cassandra cluster configurations when creating a new DSE Cluster session. The following are the parameters and their usage:
 
-| Name | Default | Description | Notes |
-| ---- | ------- | ----------- | ----- | 
-| hosts | "127.0.0.1" <br/>or "127.0.0.1,127.0.0.2" <br/> or ["127.0.0.1"]  |  List of hosts to connect to by the DSE driver. Can be single host, comma separated hosts or array of hosts.<br/> (Multiple hosts since  v1.1)
-| dcName | datacenter1 | Datacenter to bind to as the local DC | If blank the first host found will determine the local DC |
-| clusterName | Test Cluster | Cluster name | |
-| defaultConsistency | LOCAL_QUORUM | Default Consistency Level for all queries | Can be overridden manually in each simulation at the query level |
-| **auth** |  | Leaving username or password blank will connect w/o a login | Only works with PlainText user/password <br/> (Since  v1.1)
-| &nbsp;&nbsp;&nbsp;&nbsp;username | None | Username to be used with auth |  |
-| &nbsp;&nbsp;&nbsp;&nbsp;password | None | Password to be used with auth |  |
-| **poolingOptions** | None | Subsection of Cassandra | Since  v1.1
-| &nbsp;&nbsp;&nbsp;&nbsp;local |  |  |  |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;coreConnections | 2   | Min connections to nodes in local DC | |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;maxConnections | 8   | Max connections to nodes in local DC | |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;maxRequestsPerConnection |  10000  |  Max concurrent queries allowed per connection | |
-| &nbsp;&nbsp;&nbsp;&nbsp;remote |  |  |  |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;coreConnections | 1   |  Min connections to nodes in remote DCs | |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;maxConnections | 1   | Max connections to nodes in remote DCs | |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;maxRequestsPerConnection |  512 | Max concurrent queries allowed per connection | |
-| &nbsp;&nbsp;&nbsp;&nbsp;maxQueueSize | 512 | Max number of requests to queue locally for each connection above |  |
-| graphName | None | Graph name | |
+| Name                                     | Default                                  | Description                              | Notes                                    |
+| ---------------------------------------- | ---------------------------------------- | ---------------------------------------- | ---------------------------------------- |
+| hosts                                    | "127.0.0.1" <br/>or "127.0.0.1,127.0.0.2" <br/>or ["127.0.0.1"] | List of hosts to connect to by the DSE driver. Can be single host, comma separated hosts or array of hosts.<br/>(Multiple hosts since  v1.1) |                                          |
+| dcName                                   | datacenter1                              | Datacenter to bind to as the local DC    | If blank the first host found will determine the local DC |
+| clusterName                              | Test Cluster                             | Cluster name                             |                                          |
+| defaultConsistency                       | LOCAL_QUORUM                             | Default Consistency Level for all queries | Can be overridden manually in each simulation at the query level |
+| **auth**                                 |                                          | Leaving username or password blank will connect w/o a login | Only works with PlainText user/password <br/> (Since  v1.1) |
+| &nbsp;&nbsp;&nbsp;&nbsp;username         | None                                     | Username to be used with auth            |                                          |
+| &nbsp;&nbsp;&nbsp;&nbsp;password         | None                                     | Password to be used with auth            |                                          |
+| **poolingOptions**                       | None                                     | Subsection of Cassandra                  | Since  v1.1                              |
+| &nbsp;&nbsp;&nbsp;&nbsp;local            |                                          |                                          |                                          |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;coreConnections | 2                                        | Min connections to nodes in local DC     |                                          |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;maxConnections | 8                                        | Max connections to nodes in local DC     |                                          |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;maxRequestsPerConnection | 10000                                    | Max concurrent queries allowed per connection |                                          |
+| &nbsp;&nbsp;&nbsp;&nbsp;remote           |                                          |                                          |                                          |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;coreConnections | 1                                        | Min connections to nodes in remote DCs   |                                          |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;maxConnections | 1                                        | Max connections to nodes in remote DCs   |                                          |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;maxRequestsPerConnection | 512                                      | Max concurrent queries allowed per connection |                                          |
+| &nbsp;&nbsp;&nbsp;&nbsp;maxQueueSize     | 512                                      | Max number of requests to queue locally for each connection above |                                          |
+| graphName                                | None                                     | Graph name                               |                                          |
 
 
 ### Simulations
@@ -95,15 +95,15 @@ Name | Type | Description | Notes |
 | table |  string | Table to use for QueryBuilder | Can be manually set in Actions classes if using more than one table |
 
 #### Fetching Base Data for Read Simulations
-| Name | Type | Example | Description | Notes |
-|----|------|---------|-------------|-------|
-| tokenRangesPerHost | int | 10 | Number of token ranges to fetch data from each host | If 3 nodes are in cluster and 10 is value expected number of unique ranges for the cluster = 30 |
-| paginationSize | int | 100 |Pagination size for querying for partition keys in ranges | Used to limit the load on the cluster during simulation prep |
-| maxPartitionKeys | int | 500 |Max number of partition keys to fetch for each token range | Setting to 500 for 3 nodes with 10 token ranges = 15,000 partition keys |
-| dataFile | string| orderRead.csv | File to write partition keys to | Will be saved in the `dataDir` location found in general section |
-| appendToFile | boolean |false | Should the data file be rewritten on each simulation run or replaced with new keys each time | |
-| partitionKeyColumns | list | [key, cKey] |  Partition Key columns for the table being read from | Must include all partition keys for the table, if a composite key is used list all columns |
-| columnsToFetch | list | [key, cKey, name] |  Columns to fetch from table | Can include columns that are not part of the partition key |
+| Name                | Type    | Example           | Description                              | Notes                                    |
+| ------------------- | ------- | ----------------- | ---------------------------------------- | ---------------------------------------- |
+| tokenRangesPerHost  | int     | 10                | Number of token ranges to fetch data from each host | If 3 nodes are in cluster and 10 is value expected number of unique ranges for the cluster = 30 |
+| paginationSize      | int     | 100               | Pagination size for querying for partition keys in ranges | Used to limit the load on the cluster during simulation prep |
+| maxPartitionKeys    | int     | 500               | Max number of partition keys to fetch for each token range | Setting to 500 for 3 nodes with 10 token ranges = 15,000 partition keys |
+| dataFile            | string  | orderRead.csv     | File to write partition keys to          | Will be saved in the `dataDir` location found in general section |
+| appendToFile        | boolean | false             | Should the data file be rewritten on each simulation run or replaced with new keys each time |                                          |
+| partitionKeyColumns | list    | [key, cKey]       | Partition Key columns for the table being read from | Must include all partition keys for the table, if a composite key is used list all columns |
+| columnsToFetch      | list    | [key, cKey, name] | Columns to fetch from table              | Can include columns that are not part of the partition key |
 
 ### Creating Keyspace
 Classes extending `BaseActions` class can use `createKeyspace()` function to create keyspace based on config parameters
@@ -126,22 +126,22 @@ simulations {
 
 #### \{simulationName}.createKeyspace
 
-| Name | Type | Example | Description |
-|--------|--------|-------------|-----------------|
-| topology | String | NetworkTopologyStrategy |  NetworkTopologyStrategy or SimpleStrategy |
+| Name     | Type   | Example                 | Description                              |
+| -------- | ------ | ----------------------- | ---------------------------------------- |
+| topology | String | NetworkTopologyStrategy | NetworkTopologyStrategy or SimpleStrategy |
 
 **NetworkTopologyStrategy Replication:**
 
-| Name | Type | Example | Description |
-|--------|--------|-------------|-----------------|
-| replication | \<section> |  |  | 
+| Name                             | Type        | Example             | Description                              |
+| -------------------------------- | ----------- | ------------------- | ---------------------------------------- |
+| replication                      | \<section>  |                     |                                          |
 | &nbsp;&nbsp;&nbsp;&nbsp;{dcName} | String: Int | dc1: 3 <br/> dc2: 3 | Key / Value pairs of <br/> &nbsp;&nbsp;&nbsp;&nbsp;{dcName}: {repFactor} |
 
 **SimpleStrategy Replication:**
 
-| Name | Type | Example | Description |
-|--------|--------|-------------|-----------------|
-| replication | Int | 3 |  Replication count  |
+| Name        | Type | Example | Description       |
+| ----------- | ---- | ------- | ----------------- |
+| replication | Int  | 3       | Replication count |
 
 
 # Overriding a Config setting Manually
