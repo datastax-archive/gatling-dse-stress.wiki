@@ -13,9 +13,10 @@
 - [[Modifying Feed Data]]
 
 **Fetching Base Data**
-- [[Using Base Data]]
 
- **Load Generators**
+-  [[Using Base Data]]
+
+**Load Generators**
 
 - [[Using Load Generators]]
 
