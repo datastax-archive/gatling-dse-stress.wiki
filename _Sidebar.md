@@ -16,15 +16,18 @@
 
 **Feeds**
 
-<!---
-- [[Using Feeds]]
-- [[Chaining Feeds]]
-  -->
 - [[Converting Text Feed to CQL]]
+
 - [[CQL Auto Type Conversion]]
 
-<!---
 - [[Generating Feed Data]]
+
+- [[Modifying Feed]]
+
+  ​
+
+<!---
+- ​
 - [[Using with Base Data Fetcher]]
   -->
   <!---
