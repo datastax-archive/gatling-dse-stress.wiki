@@ -15,7 +15,7 @@
 **Fetching Base Data**
 - [[Using Base Data]]
 
-  **Load Generators**
+ **Load Generators**
 
 - [[Using Load Generators]]
 
@@ -25,10 +25,6 @@
 - [[Simulation Writing Shortcuts]]
 - [[Using Custom ClusterBuilder Settings]]
 - [[Using Client to Node SSL]]
-
-  <!---
-- [[Multiple Scenarios]]
-  -->
 
 **Advanced Topics**
 
