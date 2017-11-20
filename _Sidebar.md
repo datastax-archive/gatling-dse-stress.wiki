@@ -4,7 +4,6 @@
 - [[Quick Start]]
 - [[Configuration]]
 - [[Command Line Usage]]
-- ​
 
 **Actions**
 <!---
