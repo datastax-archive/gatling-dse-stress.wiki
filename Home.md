@@ -1,5 +1,3 @@
-# Gatling DSE Stress Framework
-
 ## Why Gatling
 
 Apache JMeter and cassandra-stress already exist for testing Cassandra already so why create something new around Gatling?
