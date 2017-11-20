@@ -1,6 +1,6 @@
 Gatling Feeders can be either from a file such as a csv or generated in code.  This page explains how to generate your own feeder values.  If you want to learn more about Gatling's built-in feeders visit the Gatling Docs page at https://gatling.io/docs/2.3/session/feeder/.
 
-##Generating Custom Data
+## Generating Custom Data
 
 A simple feed looks like the following:
 
@@ -23,7 +23,7 @@ When creating values in the Map it not necessary to convert to Java type or most
 
 ## Available Feeder Helper Functions and Methods
 
-###faker
+### faker
 
 Faker is a Java version of Ruby library that allows for easy functional faked data to be inserted into DSE.  To read all of the methods available visit the java-faker project on Github: https://github.com/DiUS/java-faker
 
@@ -33,7 +33,7 @@ Faker is a Java version of Ruby library that allows for easy functional faked da
 faker.bothify("???###???") -> "ase342dfs"
 ```
 
-
+<br/>
 
 ### WeightedRandomGenerator(var items: List[(Any, Double)])
 
