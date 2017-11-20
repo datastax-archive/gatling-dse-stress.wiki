@@ -17,14 +17,9 @@
 **Feeds**
 
 - [[Converting Text Feed to CQL]]
-
 - [[CQL Auto Type Conversion]]
-
 - [[Generating Feed Data]]
-
 - [[Modifying Feed]]
-
-  ​
 
 <!---
 - ​
