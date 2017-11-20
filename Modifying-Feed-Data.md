@@ -5,7 +5,7 @@ Gatling provides two types of `exec` statements the standard `exec()` is when ru
 
 One thing that is important to remember Gatling Sessions are immutable in that access to the existing is possible, but to add a new value to the Session a new Session with all values included must be returned.  `session.setAll()` function should be the only setter function used in an exec method. Additionally a Gatling session type must be the return type of the `exec{}` method.
 
-### Using Special Exec
+### Using Custom Code Exec
 
 The following is a scenario that uses a CSV feeder that includes the column `realm_id` which is needed to be included in a CQL Solr Query as part of the `actions.queryWithSolr` method.
 
