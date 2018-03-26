@@ -21,7 +21,7 @@ The fastest way to get started with writing your first Simulations is to:
 1. Review the example simulations in `src/main/scala/sims/`
 1. Build the project w/ the example sims: `gradle build`
 1. List simulations in the built project: `build/gatling-dse-sims listSims`
-1. Run a simulation by using: `java -jar build/gatling-dse-sims run {simPath}` example `build/libs/gatling-dse-sims run sims.examples.cql.CreateOrderSimulation`
+1. Run a simulation by using: `build/gatling-dse-sims run {simPath}` example `build/gatling-dse-sims run sims.examples.cql.CreateOrderSimulation`
 
 ## Next Steps
 - Review example simulations in the [Gatling DSE Sim Catalog repo](https://github.com/riptano/gatling-dse-simcatalog)
