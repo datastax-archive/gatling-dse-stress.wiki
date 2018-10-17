@@ -11,18 +11,19 @@ Each of the load methods accept both a Gatling Scenario variable and a SimConf v
 
 Required Conf Parameters:
  
- - usersConstantCnt: Int
- - usersTotal: Int
+- usersConstantCnt: Int
+- usersTotal: Int
 
 **Example**: 
 
 ```
 constantScenario {
-    usersConstantCnt = 100
-    usersTotal = 1000
+  usersConstantCnt = 100
+  usersTotal = 1000
 }
 ```
-constantScenario load will be: *run 100 users per second for 10 seconds (1000/10)*
+
+`constantScenario` load will be: *run 100 users per second for 10 seconds (1000/10)*
 
 ## rampUpToConstant
 
@@ -30,17 +31,17 @@ constantScenario load will be: *run 100 users per second for 10 seconds (1000/10
 
 Required Conf Parameters:
  
- - usersRampTime: Duration
- - usersConstantCnt: Int 
- - usersConstantTime: Duration
+- usersRampTime: Duration
+- usersConstantCnt: Int 
+- usersConstantTime: Duration
 
 **Example**: 
 
 ```
 myscenario {
-    usersRampTime = 10s
-    usersConstantCnt = 100
-    usersConstantTime = 30s
+  usersRampTime = 10s
+  usersConstantCnt = 100
+  usersConstantTime = 30s
 }
 ```
 myscenario load will be: *ramp from  1 to 100 users over 10s and continue with 100 users per second for 30 seconds*
@@ -64,15 +65,15 @@ Required Conf Parameters:
 
 ```
 defaults  {
-    usersRampTime = 10s
-    usersConstantCnt = 100
-    usersConstantTime = 30s
+  usersRampTime = 10s
+  usersConstantCnt = 100
+  usersConstantTime = 30s
 }
 myscenario1 {
-    usersPercentage = 40
+  usersPercentage = 40
 }
 myscenario2 {
-    usersPercentage = 60
+  usersPercentage = 60
 }
 ```
 **myscenario1** load will be: *ramp from  1 to 40 users over 10s and continue with 40 users per second for 30 seconds*

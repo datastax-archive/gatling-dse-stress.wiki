@@ -8,6 +8,4 @@ For more on the DataStax Drivers SSL methods and usage see: http://docs.datastax
 JAVA_OPTS="-Djavax.net.ssl.trustStore=[trustStore] -Djavax.net.ssl.trustStorePassword=[trustStorePassword]" ./gatling-dse-sims run [Simulation]
 ```
 
-<br/>
-
 If you need a specific SSL cipher or method that cannot be done using a standard Java trust store and password see [[Using Custom ClusterBuilder Settings]]

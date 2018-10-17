@@ -15,15 +15,15 @@ class ReadOrderSimulation extends BaseSimulation {
     500, // delay before a new execution is launched
     2    // maximum number of executions
   ))
-...
 
+...
 ```
 
 ## Example of Adding Custom SSL Certificate Usage
 
 There are cases where it's required to specify specific cipher suites values to be able to connect to a cluster that would only allow 256-bit SSL connections.  The example below is a modified version of [[Advanced SSL Usage with Gatling Stress v1.0]] provided by Jim Hatcher. 
 
-The below assumes that all parameters for SSL including the files and password are stored in the application.conf and enable command line overrides ([read more](https://github.com/riptano/gatling-dse-stress/wiki/Configuration#overriding-a-config-setting-manually)).
+The below assumes that all parameters for SSL including the files and password are stored in the application.conf and enable command line overrides ([read more](https://github.com/datastax/gatling-dse-stress/wiki/Configuration#overriding-a-config-setting-manually)).
 
 ### application.conf
 ```
@@ -66,11 +66,12 @@ class ReadOrderSimulation extends BaseSimulation {
     }
   }
 
-....
+  ....
+}
 ```
 
 ### SSL Context Object
-Objects in Scala are like static functions in Java.  Below is the object to create SSLContext.
+Objects in Scala are like static functions in Java. Below is the object to create SSLContext.
 
 ```scala
 object SslCtx {

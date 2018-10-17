@@ -2,7 +2,7 @@
 
 Apache JMeter and cassandra-stress already exist for testing Cassandra already so why create something new around Gatling?
 
-Gatling (http://gatling.io) is a very powerful load testing framework built in Scala with the power of Akka and its Actor Model design.  Like other tools Gatling provides the ability to use plugins to extend the features to different protocols including CQL, JMS and Kafka.  The Gatling DSE Stress Framework project was created around the Gatling DSE Plugin (http://github.com/riptano/gatling-dse-plugin) leveraging the plugin architecture to make CQL and Graph simulations easier to develop.
+Gatling (http://gatling.io) is a very powerful load testing framework built in Scala with the power of Akka and its Actor Model design.  Like other tools Gatling provides the ability to use plugins to extend the features to different protocols including CQL, JMS and Kafka.  The Gatling DSE Stress Framework project was created around the Gatling DSE Plugin (http://github.com/datastax/gatling-dse-plugin) leveraging the plugin architecture to make CQL and Graph simulations easier to develop.
 
 ## Framework Structure
 

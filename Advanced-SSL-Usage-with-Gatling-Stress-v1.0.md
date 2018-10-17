@@ -8,7 +8,7 @@ This was a case where we needed to specify specific cipher suites values to be a
 I could see the getSSLContext code being helpful to folks.
 
 Here are the imports:
-```
+```scala
 import com.datastax.driver.core.JdkSSLOptions
 import java.io.FileInputStream
 import java.security.KeyStore
@@ -18,40 +18,40 @@ import javax.net.ssl.SSLContext
 ```
 
 Then, when building the cluster, you can optionally pass these options:
-```
-    // add ssl if found
-    val trustStoreFile: String = System.getProperty("javax.net.ssl.trustStore")
-    if (trustStoreFile != null) {
-      logger.debug("SSL trustStore found in passed properties using to connect to nodes")
+```scala
+  // add ssl if found
+  val trustStoreFile: String = System.getProperty("javax.net.ssl.trustStore")
+  if (trustStoreFile != null) {
+    logger.debug("SSL trustStore found in passed properties using to connect to nodes")
 
-      val cipherSuites = cassConf.getString("cipherSuites") //"TLS_RSA_WITH_AES_256_CBC_SHA"
-      if (cipherSuites != null){
+    val cipherSuites = cassConf.getString("cipherSuites") //"TLS_RSA_WITH_AES_256_CBC_SHA"
+    if (cipherSuites != null){
 
-        val suites = cipherSuites.split(",")
-        val trustStorePassword: String = System.getProperty("javax.net.ssl.trustStorePassword")
-        val keyStoreFile: String = System.getProperty("javax.net.ssl.keyStore")
-        val keyStorePassword: String = System.getProperty("javax.net.ssl.keyStorePassword")
-        if (trustStorePassword.nonEmpty && keyStoreFile.nonEmpty && keyStorePassword.nonEmpty){
+      val suites = cipherSuites.split(",")
+      val trustStorePassword: String = System.getProperty("javax.net.ssl.trustStorePassword")
+      val keyStoreFile: String = System.getProperty("javax.net.ssl.keyStore")
+      val keyStorePassword: String = System.getProperty("javax.net.ssl.keyStorePassword")
+      if (trustStorePassword.nonEmpty && keyStoreFile.nonEmpty && keyStorePassword.nonEmpty){
 
-          val context : SSLContext = getSSLContext(trustStoreFile, trustStorePassword, keyStoreFile, keyStorePassword)
-          val opts : JdkSSLOptions = JdkSSLOptions.builder.withSSLContext(context).withCipherSuites(suites).build
-          clusterBuilder.withSSL(opts)
-          logger.debug("CipherSuites value found in config -- adding additional SSL options")
-
-        } else {
-
-          clusterBuilder.withSSL
-          logger.debug("CipherSuites value found in config but missing trust store password, key store file or key store password values -- initializing with no additional options")
-
-        }
+        val context : SSLContext = getSSLContext(trustStoreFile, trustStorePassword, keyStoreFile, keyStorePassword)
+        val opts : JdkSSLOptions = JdkSSLOptions.builder.withSSLContext(context).withCipherSuites(suites).build
+        clusterBuilder.withSSL(opts)
+        logger.debug("CipherSuites value found in config -- adding additional SSL options")
 
       } else {
 
         clusterBuilder.withSSL
+        logger.debug("CipherSuites value found in config but missing trust store password, key store file or key store password values -- initializing with no additional options")
 
       }
 
+    } else {
+
+      clusterBuilder.withSSL
+
     }
+
+  }
 
   @throws[Exception]
   private def getSSLContext(truststorePath: String, truststorePassword: String, keystorePath: String, keystorePassword: String) : SSLContext = {

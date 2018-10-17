@@ -17,7 +17,7 @@ def getRowData = {
 
 The `Iterator.continually()` method will call the getRowData every time the feeder is called as part of the 
 
-When creating values in the Map it not necessary to convert to Java type or most CQL types.  The Gatling DSE Plugin can auto-convert many types such as a Scala Set to a Java Set.  To see all of the auto conversions supported visit: [[CQL Auto Type Conversion]]
+When creating values in the Map it not necessary to convert to Java type or most CQL types. The [Gatling DSE Plugin](https://github.com/datastax/gatling-dse-plugin) can auto-convert many types such as a Scala Set to a Java Set.  To see all of the auto conversions supported visit: [[CQL Auto Type Conversion]]
 
 
 
@@ -25,15 +25,13 @@ When creating values in the Map it not necessary to convert to Java type or most
 
 ### faker
 
-Faker is a Java version of Ruby library that allows for easy functional faked data to be inserted into DSE.  To read all of the methods available visit the java-faker project on Github: https://github.com/DiUS/java-faker
+Faker is a Java version of Ruby library that allows for easy functional faked data to be inserted into DSE.  To read all of the methods available visit the java-faker project on [Github](https://github.com/DiUS/java-faker).
 
 **Example**
 
 ```scala
 faker.bothify("???###???") -> "ase342dfs"
 ```
-
-<br/>
 
 ### WeightedRandomGenerator(var items: List[(Any, Double)])
 
@@ -48,8 +46,6 @@ val randomAnimal = new WeightedRandomGenerator(List(("orca", 60.0), ("cat", 40.0
 randomAnimal.getItem -> "orca"
 ```
 
-<br/>
-
 ### getRandom(seq: Seq[T])
 
 Select a random value from a Sequence, List or Array.
@@ -59,9 +55,6 @@ Select a random value from a Sequence, List or Array.
 ```scala
 getRandom(Seq(1, 2, 3)) -> 2
 ```
-
-
-<br/>
 
 ### getJsonString
 
@@ -74,9 +67,6 @@ case class Example(test: String, value: Int)
 getJsonString(Example("key", 2)) -> {"test": "key", "value": 2}
 ```
 
-
-<br/>
-
 ### stripChar(str: String, replace: String, rWith: String)
 
 Strip char from string.
@@ -86,9 +76,6 @@ Strip char from string.
 ```scala
 stripChar("2d6a0d3c-a416-40bd-afe8-3bab77da3f63", "-", "") -> 2d6a0d3ca41640bdafe83bab77da3f63
 ```
-
-
-<br/>
 
 ### getCurrentTimestamp
 
@@ -100,9 +87,6 @@ Get current timestamp
 getCurrentTimestamp -> 2016-11-16 06:43:19.769
 ```
 
-
-<br/>
-
 ### getRandomTimestamp(startTs: String = null, endTs: String = null)
 
 Get a random timestamp between dates provided
@@ -112,9 +96,6 @@ Get a random timestamp between dates provided
 ```scala
 getRandomTimestamp(2012-01-01 00:00:00, 2017-01-01 00:00:00) -> 2016-11-12 03:34:22
 ```
-
-
-<br/>
 
 ### getPrice
 
@@ -126,9 +107,6 @@ Alias for `faker.commerce.price.toFloat`
 getPrice -> 10.0
 ```
 
-
-<br/>
-
 ### getRandomEpoch
 
 Get a random epoch value between 2012-01-01 00:00:00 and 2017-01-01 00:00:00
@@ -138,9 +116,6 @@ Get a random epoch value between 2012-01-01 00:00:00 and 2017-01-01 00:00:00
 ```scala
 getRandomEpoch -> 1454284800
 ```
-
-
-<br/>
 
 ### getUuid
 
@@ -152,9 +127,6 @@ Alias for `UUIDs.random()`
 getTimeUuid() -> 2d6a0d3c-a416-40bd-afe8-3bab77da3f63
 ```
 
-
-<br/>
-
 ### getTimeUuid
 
 Get a timeuuid using the current timestamp. Alias for DataStax Drivers `UUIDs.timeBased()`
@@ -165,9 +137,6 @@ Get a timeuuid using the current timestamp. Alias for DataStax Drivers `UUIDs.ti
 getTimeUuid() -> ff2b3e52-cd9c-11e7-abc4-cec278b6b50a
 ```
 
-
-<br/>
-
 ### jsonDataGenerator
 
 Generate random JSON string of preset size (1k, 10k, 55k) or a custom size using `generate()`.  This is useful for simulating large text strings with structure into DSE.
@@ -177,4 +146,3 @@ Generate random JSON string of preset size (1k, 10k, 55k) or a custom size using
 ```scala
 jsonDataGenerator.generate(15) -> "[{"_id":"57bdd47be9fea34733fbfc49","index":0,"guid":"645bb20a-26c3-41c3-b50a-61123dbc6404"..."
 ```
-

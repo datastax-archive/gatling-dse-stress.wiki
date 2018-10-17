@@ -1,4 +1,4 @@
-Often times it's required to modify feed data inside of the scenario being run before using in a query.  An example of this is converting a CSV feeder value into a Solr Query to be sent to the Cluster.  This page shows how this can be done.  
+Often times it's required to modify feed data inside of the scenario being run before using in a query.  An example of this is converting a CSV feeder value into a Solr Query to be sent to the Cluster.
 
 ### Gatling Execs
 Gatling provides two types of `exec` statements the standard `exec()` is when running Queries or Actions. The other is a special type of `exec{}` that enables access to the Gatling Users session and the ability to change the values in the Session.
@@ -18,7 +18,6 @@ The following is a scenario that uses a CSV feeder that includes the column `rea
         }
         .exec(actions.queryWithSolr)
 ``` 
-<br/>
 
 The exec below reads the value of `realm_id` out of the session populated by the feeder before it defined by `.exec { session =>` .  Because Session attributes are stored in Scala's Any type it's important to convert the session variable to the correct type the the feed set it in or read as a string (which calls .toString) and convert manually. 
 
@@ -36,7 +35,6 @@ Session attributes are stored as `Map[String, Any]` this allows new attribute ma
 
 Finally the `session.setAll(newSession)` is setting all of the attributes found in the newSession variable to the Users session to be used in the `.exec(actions.queryWithSolr)` query.  
 
-<br/>
 For reference below is the code for `actions.queryWithSolr` that the above `exec{}` method is editing the session for.
 
 ```scala

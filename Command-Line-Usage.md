@@ -25,7 +25,7 @@ To replace the entire configuration with a custom one first export the current c
 ```
 ./gatling-dse-sims showConf > myconfig.conf
 ```
-Edit the configuration as wanted, note it will be a JSON-like format, but not exactly JSON.
+Edit the configuration as wanted, note that it uses [HOCON](https://en.wikipedia.org/wiki/HOCON) a superset of JSON.
 
 Override the entire config by using `JAVA_OPTS="-Dconfig.file=myconfig.conf" ./gatling-dse-sims ...`
 
@@ -59,8 +59,6 @@ Show version of Gatling DSE Stress framework
 #### **help**
 Show help *see below*
 
-
-
 ### Full Help Output
 
 ```
@@ -86,4 +84,3 @@ Command: showConf
 Command: stressVersion
 	Get version of Gatling DSE Stress framework.
 ```
-
